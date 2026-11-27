@@ -9,9 +9,3 @@
 
 button, a, input, select { touch-action: manipulation; }
 .touch-btn { min-height: 48px; min-width: 48px; }
-
-/* brandcart-irctc-theme */
-body { background-color: #eef2f8; color: #1e293b; }
-.bg-white.border { border-radius: 1rem; border-color: #dbe4f0; box-shadow: 0 2px 10px rgba(27, 54, 104, 0.05); }
-table thead th { background-color: #f4f7fc; color: #1b3668; font-weight: 700; }
-table tbody tr:hover { background-color: #f8fafd; }
