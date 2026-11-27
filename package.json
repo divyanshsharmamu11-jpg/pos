@@ -35,5 +35,6 @@
     "win": {
       "target": "nsis"
     }
-  }
+  },
+  "productName": "Brand Cart"
 }
