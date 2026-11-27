@@ -31,10 +31,7 @@
       "target": "dmg"
     },
     "win": {
-      "target": "nsis",
-      "arch": [
-        "x64"
-      ]
+      "target": "nsis"
     }
   }
 }
