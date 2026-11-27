@@ -19,7 +19,7 @@
   },
   "build": {
     "appId": "com.clothingpos.app",
-    "productName": "Clothing POS",
+    "productName": "Brand Cart",
     "asar": false,
     "files": [
       "electron-main.js",

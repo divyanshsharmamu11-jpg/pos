@@ -45,7 +45,7 @@ function createWindow() {
 const win = new BrowserWindow({
 width: 1366,
 height: 860,
-title: "Clothing POS",
+title: "Brand Cart",
 webPreferences: { nodeIntegration: false, contextIsolation: true }
 });
 win.loadURL("http://127.0.0.1:5179");
