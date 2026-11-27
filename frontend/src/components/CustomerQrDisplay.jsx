@@ -5,7 +5,7 @@ export default function CustomerQrDisplay() {
     active: false,
     amount: 0,
     upiId: "sdivyansh442-3@oksbi",
-    storeName: "Clothing POS",
+    storeName: "Brand Cart",
     invoiceNumber: ""
   });
 
@@ -27,7 +27,7 @@ export default function CustomerQrDisplay() {
 
   const upiUri = "upi://pay?pa=" +
     encodeURIComponent(state.upiId || "sdivyansh442-3@oksbi") +
-    "&pn=" + encodeURIComponent(state.storeName || "Clothing POS") +
+    "&pn=" + encodeURIComponent(state.storeName || "Brand Cart") +
     "&am=" + Number(state.amount || 0).toFixed(2) +
     "&cu=INR";
   const qrImgUrl = "https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=" + encodeURIComponent(upiUri);
@@ -36,7 +36,7 @@ export default function CustomerQrDisplay() {
     <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center p-6 text-center">
       <div className="max-w-md w-full bg-gray-900 border border-gray-800 rounded-3xl p-8 shadow-2xl">
         <div className="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-2">
-          {state.storeName || "Clothing POS"}
+          {state.storeName || "Brand Cart"}
         </div>
         {state.active && Number(state.amount) > 0 ? (
           <>
