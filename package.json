@@ -5,7 +5,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dist:mac": "electron-builder --mac dmg --publish never",
-    "dist:win": "electron-builder --win nsis --publish never"
+    "dist:win": "electron-builder --win nsis --publish never",
+    "web:build": "npm install --prefix frontend && npm run build --prefix frontend && npm install --prefix backend && npx --prefix backend prisma generate && npx --prefix backend prisma db push",
+    "web:start": "node backend/src/server.js"
   },
   "keywords": [],
   "author": "",
