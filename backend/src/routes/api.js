@@ -17,4 +17,8 @@ router.get("/billing/invoices", billing.listInvoices);
 router.get("/reports/backup", reports.downloadBackup);
 router.get("/billing/credit-notes", billing.getActiveCreditNotes);
 router.get("/billing/customers", billing.listCustomers);
-module.exports = router;
+
+let customerDisplayState={active:false,amount:0,upiId:"sdivyansh442-3@oksbi",storeName:"Clothing POS",invoiceNumber:"",updatedAt:Date.now()};
+router.get("/display",(req,res)=>res.json(customerDisplayState));
+router.post("/display",(req,res)=>{const b=req.body||{};customerDisplayState={active:Boolean(b.active),amount:Number(b.amount||0),upiId:(b.upiId||customerDisplayState.upiId||"sdivyansh442-3@oksbi").trim(),storeName:(b.storeName||customerDisplayState.storeName||"Clothing POS").trim(),invoiceNumber:b.invoiceNumber||"",updatedAt:Date.now()};res.json(customerDisplayState);});
+module.exports=router;
