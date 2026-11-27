@@ -1,6 +1,24 @@
 import React from "react";
 import { jsPDF } from "jspdf";
 
+
+const loadLogoDataUrl = () => new Promise((resolve) => {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    try {
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth || 240;
+      c.height = img.naturalHeight || 80;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      resolve({ dataUrl: c.toDataURL("image/png"), w: c.width, h: c.height });
+    } catch { resolve(null); }
+  };
+  img.onerror = () => resolve(null);
+  img.src = "/brandcart-logo.png";
+});
+
 export default function ReceiptPrint({ invoice, onClose }) {
   if (!invoice) return null;
 
@@ -78,8 +96,9 @@ export default function ReceiptPrint({ invoice, onClose }) {
     return doc;
   };
 
-  const downloadPDFOnly = () => {
+  const downloadPDFOnly = async () => {
     const doc = buildInvoicePDF();
+    try { const logo = await loadLogoDataUrl(); if (logo && typeof doc.addImage === "function") { const pdfW = 28; const pdfH = Math.min(14, (pdfW * logo.h) / Math.max(1, logo.w)); doc.addImage(logo.dataUrl, "PNG", 26, 4, pdfW, pdfH); } } catch {}
     doc.save(invoice.invoiceNumber + ".pdf");
   };
 
@@ -141,6 +160,7 @@ export default function ReceiptPrint({ invoice, onClose }) {
         </div>
         <div id="printable-area" className="thermal-receipt mx-auto border border-gray-200">
           <div className="text-center border-b border-dashed border-black pb-2 mb-2">
+<div className="flex justify-center mb-1.5"><img src="/brandcart-logo.png" alt="BrandCart" className="h-10 w-auto object-contain" onError={(e)=>{e.currentTarget.style.display="none"}} /></div>
             <div className="font-bold text-base">{STORE_NAME}</div>
             <div>{STORE_ADDR}</div>
             <div>GSTIN: {STORE_GST}</div>
