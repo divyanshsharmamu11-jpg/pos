@@ -7,6 +7,25 @@ const apiRoutes = require("./routes/api");
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+const POS_USER = process.env.POS_USER || "admin";
+const POS_PASS = process.env.POS_PASS || "";
+if (POS_PASS) {
+  app.use((req, res, next) => {
+    const auth = req.headers.authorization || "";
+    const [scheme, encoded] = auth.split(" ");
+    if (scheme === "Basic" && encoded) {
+      const decoded = Buffer.from(encoded, "base64").toString("utf8");
+      const sep = decoded.indexOf(":");
+      const user = sep >= 0 ? decoded.slice(0, sep) : "";
+      const pass = sep >= 0 ? decoded.slice(sep + 1) : "";
+      if (user === POS_USER && pass === POS_PASS) return next();
+    }
+    res.setHeader("WWW-Authenticate", "Basic realm=\"Clothing POS\"");
+    return res.status(401).send("Authentication required");
+  });
+}
+
 app.use("/api", apiRoutes);
 
 const frontendDist = path.join(__dirname, "../../frontend/dist");
