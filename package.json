@@ -34,6 +34,17 @@
     },
     "win": {
       "target": "nsis"
-    }
-  }
+    },
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!node_modules/.cache/**"
+        ]
+      }
+    ]
+  },
+  "productName": "Brand Cart"
 }
